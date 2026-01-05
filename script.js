@@ -36,6 +36,19 @@ const displayPalette = (palette) => {
   })
 };
 
+const showCopySuccess = (copyBtn) => {
+  copyBtn.classList.remove('far', 'fa-copy');
+  copyBtn.classList.add('fas', 'fa-check');
+  
+  copyBtn.style.color = '#48bb78';
+
+  setTimeout(() => {
+    copyBtn.classList.remove('fas', 'fa-check');
+    copyBtn.classList.add('far', 'fa-copy');
+
+    copyBtn.style.color = '#64748b';
+  }, 1500)
+}
 
 // EVENT LISTENERS
 generateBtn.addEventListener('click', () => {
@@ -44,7 +57,8 @@ generateBtn.addEventListener('click', () => {
 } );
 
 paletteContainer.addEventListener('click', (e) => {
-  const hexValue = e.target.classList.contains('copy-btn') ? (e.target.previousElementSibling.textContent) : '';
+  const isCopyBtn = e.target.classList.contains('copy-btn');
+  const hexValue =  isCopyBtn ? (e.target.previousElementSibling.textContent) : e.target.nextElementSibling.querySelector('.hex-value').textContent;
 
-  hexValue && navigator.clipboard.writeText(hexValue).then(showCopySuccess).catch(err => console.error(err));
+  hexValue && navigator.clipboard.writeText(hexValue).then(() => {showCopySuccess(isCopyBtn ? e.target : e.target.nextElementSibling.querySelector('.copy-btn'))}).catch(err => console.error(err));
 })
