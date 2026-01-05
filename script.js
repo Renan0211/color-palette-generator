@@ -8,6 +8,7 @@ const generateRandomColor = () => {
   for(let i = 0; i < 6; i++) {
     color += chars[Math.floor(Math.random() * 16)]
   }
+
   return color;
 }
 
@@ -15,10 +16,35 @@ const generatePalette = () => {
   const palette = [];
 
   for(let i = 0; i < 5; i++) {
-    palette.push(generateRandomColor);
+    palette.push(generateRandomColor());
   }
 
   return palette
 };
 
-generateBtn.addEventListener('click', generatePalette);
+const displayPalette = (palette) => {
+  colorBoxes = document.querySelectorAll('.color-box');
+
+  colorBoxes.forEach((box, i) => {
+    const color = palette[i];
+    console.log(color);
+    const colorBox = box.querySelector('.color');
+    const hexContainer = box.querySelector('.hex-value');
+
+    colorBox.style.backgroundColor = color;
+    hexContainer.textContent = color;
+  })
+};
+
+
+// EVENT LISTENERS
+generateBtn.addEventListener('click', () => {
+  const palette = generatePalette();
+  displayPalette(palette);
+} );
+
+paletteContainer.addEventListener('click', (e) => {
+  const hexValue = e.target.classList.contains('copy-btn') ? (e.target.previousElementSibling.textContent) : '';
+
+  hexValue && navigator.clipboard.writeText(hexValue).then(showCopySuccess).catch(err => console.error(err));
+})
