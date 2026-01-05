@@ -1,6 +1,8 @@
 const generateBtn = document.getElementById('generate-btn');
 const paletteContainer = document.querySelector('.palette-container')
 
+// AUXILIARY FUNCTIONS
+
 const generateRandomColor = () => {
   const chars = '0123456789ABCDEF'
   let color = '#';
@@ -51,6 +53,7 @@ const showCopySuccess = (copyBtn) => {
 }
 
 // EVENT LISTENERS
+
 generateBtn.addEventListener('click', () => {
   const palette = generatePalette();
   displayPalette(palette);
